@@ -308,7 +308,7 @@
   .footer-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;}
   .footer-brand{display:flex; align-items:center; gap:10px; color:var(--text-dim); font-size:0.88rem;}
   .footer-brand img{height:24px;width:24px;border-radius:50%;}
-  .footer-links{display:flex; gap:20px; font-size:0.85rem; color:var(--text-faint);}
+  .footer-links{display:flex; flex-wrap:wrap; gap:10px 20px; font-size:0.85rem; color:var(--text-faint);}
   .footer-links a{text-decoration:none;}
   .footer-links a:hover{color:var(--gold-bright);}
 
@@ -354,6 +354,7 @@
       <a href="#plans">Plans</a>
       <a href="#features">Features</a>
       <a href="#directory">Find a Pro</a>
+      <a href="schools.html">Schools</a>
       <a href="#access">Get in Touch</a>
     </nav>
     <button class="btn btn-gold btn-sm" onclick="openInstallModal()">Download the App Now</button>
@@ -391,9 +392,9 @@
       </div>
     </div>
 
-    <a class="schools-row" href="#access" id="schoolsLink">
+    <a class="schools-row" href="schools.html" id="schoolsLink">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M12 10h.01"/></svg>
-      <div><b>Schools &amp; Instructors</b><span>Using Vono in your program? Talk to us.</span></div>
+      <div><b>Schools &amp; Instructors</b><span>Using Vono in your program? See the free classroom resources.</span></div>
       <span class="chev" aria-hidden="true">&rsaquo;</span>
     </a>
     <p class="login-line">Already have an account? <a href="https://app.vonoapp.com/">Log in</a></p>
@@ -679,6 +680,7 @@
       <a href="#plans">Plans</a>
       <a href="#features">Features</a>
       <a href="#directory">Find a Pro</a>
+      <a href="schools.html">Schools</a>
       <a href="#access">Get in Touch</a>
       <a href="mailto:vonosupport@gmail.com">Contact</a>
     </div>
@@ -752,11 +754,6 @@
   });
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape') closeInstallModal();
-  });
-
-  // "Schools & Instructors" door -> jump to the form with the right role already chosen
-  document.getElementById('schoolsLink').addEventListener('click', function(){
-    document.getElementById('req-role').value = 'School or program director';
   });
 
   // Get in touch -> pre-filled email (no backend required)

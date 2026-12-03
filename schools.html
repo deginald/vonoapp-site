@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1220">
+<title>Vono for Schools &amp; Instructors</title>
+<meta name="description" content="Vono Student is a free tool for barbering and cosmetology students: hours and graduation tracking, guided technique refreshers, and a skill record they keep. Free for students and for your program.">
+<meta property="og:title" content="Vono for Schools &amp; Instructors">
+<meta property="og:description" content="A free tool your students can use from day one. Free classroom resources for directors and instructors.">
+<meta property="og:image" content="https://vonoapp.com/school-lab.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="crest.png">
+<style>
+  :root{
+    --bg: #0A1220;
+    --bg-panel: #0F1A2B;
+    --bg-panel-2: #131f33;
+    --line: rgba(212,175,106,0.16);
+    --gold: #D4AF6A;
+    --gold-bright: #E8C87E;
+    --gold-dim: rgba(212,175,106,0.35);
+    --text: #F3EFE6;
+    --text-dim: #A9B2C3;
+    --text-faint: #7C879C;
+    --radius: 16px;
+    --maxw: 1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding-inline:20px;}
+
+  /* subtle background texture */
+  body{
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(212,175,106,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(212,175,106,0.06), transparent 55%);
+    background-repeat:no-repeat;
+  }
+
+  header.nav{
+    position:sticky; top:0; z-index:40;
+    background:rgba(10,18,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-block:14px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.02em;}
+  .brand img{height:34px; width:34px; border-radius:50%;}
+  .brand span{font-size:1.02rem;}
+  nav.links{display:flex; gap:26px; font-size:0.92rem; color:var(--text-dim);}
+  nav.links a{text-decoration:none; transition:color .15s;}
+  nav.links a:hover{color:var(--gold-bright);}
+  @media (max-width:680px){
+    nav.links{display:none;}
+    .nav-inner{gap:10px;}
+    .brand span{font-size:0.92rem;}
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 22px; border-radius:999px; font-weight:600; font-size:0.95rem;
+    text-decoration:none; cursor:pointer; border:1px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-gold{
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+    color:#1a1206;
+    box-shadow:0 6px 20px -6px rgba(212,175,106,0.55);
+  }
+  .btn-gold:hover{box-shadow:0 8px 26px -6px rgba(212,175,106,0.75);}
+  .btn-ghost{
+    background:transparent; color:var(--text); border-color:rgba(255,255,255,0.18);
+  }
+  .btn-ghost:hover{border-color:var(--gold-dim); color:var(--gold-bright);}
+  .btn-sm{padding:9px 16px; font-size:0.85rem;}
+
+  /* Hero */
+  .hero{padding-block:64px 24px; position:relative; text-align:center;}
+  .hero .eyebrow{margin-bottom:20px;}
+  .eyebrow{
+    display:inline-block; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold-bright); background:rgba(212,175,106,0.10); border:1px solid var(--gold-dim);
+    padding:6px 14px; border-radius:999px; margin-bottom:22px;
+  }
+  h1{
+    font-size:clamp(2.1rem, 4.2vw, 3.2rem);
+    line-height:1.12; margin:0 auto 18px; font-weight:800; letter-spacing:-0.01em;
+    max-width:760px; text-wrap:balance;
+  }
+  h1 .accent{color:var(--gold-bright);}
+  .lede{
+    max-width:560px; margin:0 auto; color:var(--text-dim); font-size:1.08rem;
+  }
+  .pick{
+    margin:40px 0 16px; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    font-weight:700; color:var(--text-faint);
+  }
+
+  /* Three doors */
+  .doors{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; text-align:left;}
+  @media (max-width:820px){ .doors{grid-template-columns:1fr; max-width:480px; margin-inline:auto;} }
+  .door{
+    background:linear-gradient(180deg, var(--bg-panel), var(--bg-panel-2));
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 24px 22px; display:flex; flex-direction:column; gap:10px;
+  }
+  .door svg{width:32px; height:32px; stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+  .door h2{margin:4px 0 0; font-size:1.2rem;}
+  .door p{margin:0; color:var(--text-dim); font-size:0.95rem; flex:1;}
+  .door .btn{margin-top:8px; width:100%; min-height:56px; white-space:normal; text-align:center; line-height:1.25;}
+  .door small{color:var(--text-faint); font-size:0.8rem; min-height:3em; line-height:1.5;}
+  @media (max-width:820px){ .door .btn{min-height:48px;} .door small{min-height:0;} }
+  .schools-row{
+    margin-top:18px; display:flex; align-items:center; gap:14px; padding:16px 20px; text-align:left;
+    border:1px dashed var(--gold-dim); border-radius:14px; text-decoration:none; color:var(--text);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .schools-row:hover{border-color:var(--gold); background:rgba(212,175,106,0.05);}
+  .schools-row svg{width:26px; height:26px; flex:none; stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+  .schools-row b{display:block; font-size:1rem;}
+  .schools-row span{color:var(--text-dim); font-size:0.88rem;}
+  .schools-row .chev{margin-left:auto; color:var(--gold); font-size:1.4rem; line-height:1;}
+  @media (max-width:820px){ .schools-row{max-width:480px; margin-inline:auto;} }
+  .login-line{margin:18px 0 0; color:var(--text-faint); font-size:0.9rem;}
+  .login-line a{color:var(--gold-bright);}
+
+  /* Shared phone frame (used by the feature rows and the Find a Pro banner) */
+  .phone-mock{
+    position:relative; z-index:1;
+    width:216px; border-radius:32px; padding:9px;
+    background:linear-gradient(160deg,#232f47,#0c1526);
+    border:1px solid rgba(255,255,255,0.14);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.7);
+  }
+  .phone-mock::before{
+    content:""; position:absolute; top:20px; left:50%; transform:translateX(-50%);
+    width:54px; height:6px; border-radius:4px; background:rgba(0,0,0,0.35); z-index:2;
+  }
+  .phone-mock img{border-radius:22px; display:block; width:100%;}
+
+  section{padding-block:64px;}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 44px;}
+  .section-head .kicker{
+    color:var(--gold-bright); font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; margin-bottom:10px;
+    display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  }
+  .section-head .kicker svg{flex-shrink:0;}
+  .section-head h2{font-size:clamp(1.6rem,3.2vw,2.1rem); margin:0 0 12px;}
+  .section-head p{color:var(--text-dim); margin:0;}
+
+  /* Community photo banner */
+  .community-visual{
+    border-radius:var(--radius); overflow:hidden; border:1px solid var(--line);
+    max-width:900px; margin:40px auto 0;
+  }
+  .community-visual img{width:100%; height:auto; max-height:420px; object-fit:cover; display:block;}
+  .community-copy{text-align:center; max-width:640px; margin:0 auto;}
+  .community-copy .kicker{
+    color:var(--gold-bright); font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:700;
+    display:block; margin-bottom:10px;
+  }
+  .community-copy h2{font-size:clamp(1.5rem,3vw,2rem); margin:0 0 14px;}
+  .community-copy .lede{color:var(--text-dim); font-size:1rem; max-width:460px; margin-inline:auto;}
+
+  /* Pillars */
+  .pillars{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  @media (max-width:820px){ .pillars{grid-template-columns:1fr;} }
+  .pillar{
+    background:linear-gradient(180deg, var(--bg-panel), var(--bg-panel-2));
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:0; overflow:hidden;
+  }
+  .pillar-photo{aspect-ratio:3/2; width:100%;}
+  .pillar-photo img{width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block;}
+  .pillar-body{padding:24px 26px 28px;}
+  .pillar .icon{
+    width:46px; height:46px; border-radius:12px;
+    background:rgba(212,175,106,0.12); border:1px solid var(--gold-dim);
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+    font-size:1.3rem;
+  }
+  .pillar h3{margin:0 0 10px; font-size:1.15rem;}
+  .pillar p{margin:0 0 14px; color:var(--text-dim); font-size:0.95rem;}
+  .pillar ul{margin:0; padding-left:18px; color:var(--text-dim); font-size:0.9rem;}
+  .pillar li{margin-bottom:6px;}
+  .pillar .tag{
+    display:inline-block; font-size:0.72rem; color:var(--gold-bright); text-transform:uppercase;
+    letter-spacing:0.08em; font-weight:700; margin-bottom:10px;
+  }
+
+  /* Plans for professionals */
+  .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:820px){ .plans{grid-template-columns:1fr;} }
+  .plan{
+    background:linear-gradient(180deg, var(--bg-panel), var(--bg-panel-2));
+    border:1px solid var(--line); border-radius:var(--radius); padding:26px 26px 28px;
+  }
+  .plan.featured{border-color:var(--gold-dim);}
+  .plan .tag{
+    display:inline-block; font-size:0.72rem; color:var(--gold-bright); text-transform:uppercase;
+    letter-spacing:0.08em; font-weight:700; margin-bottom:8px;
+  }
+  .plan h3{margin:0 0 4px; font-size:1.25rem;}
+  .plan .price{margin:0 0 12px; color:var(--gold-bright); font-weight:700; font-size:1.02rem;}
+  .plan .price span{color:var(--text-faint); font-weight:500; font-size:0.85rem;}
+  .plan p{margin:0 0 14px; color:var(--text-dim); font-size:0.95rem;}
+  .plan ul{margin:0; padding-left:18px; color:var(--text-dim); font-size:0.9rem;}
+  .plan li{margin-bottom:6px;}
+  .plans-foot{text-align:center; margin-top:26px; color:var(--text-dim); font-size:0.95rem;}
+  .plans-foot .btn{margin-top:14px;}
+
+  /* Feature showcase rows */
+  .feature-row{
+    display:grid; grid-template-columns:280px 1fr; gap:56px; align-items:center;
+    padding-block:46px; border-top:1px solid var(--line);
+  }
+  .feature-row:first-of-type{border-top:none;}
+  .feature-row:nth-of-type(even) .feature-visual{ order:2; }
+  .feature-row:nth-of-type(even) .feature-copy{ order:1; }
+  @media (max-width:760px){
+    .feature-row{grid-template-columns:1fr; gap:26px; text-align:center;}
+    .feature-row:nth-of-type(even) .feature-visual,
+    .feature-row:nth-of-type(even) .feature-copy{ order:initial; }
+    .feature-row .feature-visual{display:flex; justify-content:center;}
+  }
+  .feature-visual .phone-mock{width:240px; margin-inline:auto;}
+  .feature-copy .tag{
+    display:inline-block; font-size:0.74rem; color:var(--gold-bright); text-transform:uppercase;
+    letter-spacing:0.09em; font-weight:700; margin-bottom:10px;
+  }
+  .feature-copy h3{margin:0 0 12px; font-size:1.4rem;}
+  .feature-copy p{margin:0; color:var(--text-dim); font-size:0.98rem; max-width:480px;}
+  @media (max-width:760px){ .feature-copy p{margin-inline:auto;} }
+
+  /* How it works */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; counter-reset:step;}
+  @media (max-width:820px){ .steps{grid-template-columns:1fr;} }
+  .step{position:relative; padding-left:52px;}
+  .step::before{
+    counter-increment:step; content:counter(step);
+    position:absolute; left:0; top:0; width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--gold-dim); color:var(--gold-bright);
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+  .step h4{margin:2px 0 6px; font-size:1.02rem;}
+  .step p{margin:0; color:var(--text-dim); font-size:0.92rem;}
+
+  /* Directory teaser */
+  .banner{
+    background:linear-gradient(135deg, rgba(212,175,106,0.14), rgba(212,175,106,0.03));
+    border:1px solid var(--gold-dim); border-radius:20px;
+    padding:40px; display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center;
+  }
+  @media (max-width:760px){ .banner{grid-template-columns:1fr; text-align:center; padding:32px 24px;} }
+  .banner h3{margin:0 0 8px; font-size:1.3rem;}
+  .banner p{margin:0 0 20px; color:var(--text-dim); max-width:440px;}
+  @media (max-width:760px){ .banner p{margin-inline:auto;} }
+  .banner .phone-mock{width:200px;}
+  @media (max-width:760px){ .banner .phone-mock{margin-inline:auto;} }
+
+  /* Access / waitlist */
+  .access{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:24px;
+    padding:44px; display:grid; grid-template-columns:1fr 1fr; gap:40px;
+  }
+  @media (max-width:820px){ .access{grid-template-columns:1fr; padding:28px;} }
+  .access h2{margin:0 0 12px; font-size:1.6rem;}
+  .access p{color:var(--text-dim); margin:0 0 8px;}
+  .badge-beta{
+    display:inline-flex; align-items:center; gap:8px; font-size:0.78rem; color:var(--gold-bright);
+    background:rgba(212,175,106,0.1); border:1px solid var(--gold-dim); padding:6px 12px; border-radius:999px;
+    margin-bottom:16px;
+  }
+  .badge-beta .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-bright);}
+  form.request{display:flex; flex-direction:column; gap:14px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field label{font-size:0.82rem; color:var(--text-dim);}
+  .field input, .field select{
+    background:#0c1526; border:1px solid rgba(255,255,255,0.14); color:var(--text);
+    padding:12px 14px; border-radius:10px; font-size:0.95rem; font-family:inherit;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--gold-dim);}
+  form.request .btn{margin-top:4px;}
+  .form-note{font-size:0.78rem; color:var(--text-faint); margin-top:10px;}
+
+  footer{border-top:1px solid var(--line); padding-block:34px; margin-top:20px;}
+  .footer-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .footer-brand{display:flex; align-items:center; gap:10px; color:var(--text-dim); font-size:0.88rem;}
+  .footer-brand img{height:24px;width:24px;border-radius:50%;}
+  .footer-links{display:flex; gap:20px; font-size:0.85rem; color:var(--text-faint);}
+  .footer-links a{text-decoration:none;}
+  .footer-links a:hover{color:var(--gold-bright);}
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(5,9,16,0.72); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; padding:20px; z-index:100;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    width:100%; max-width:440px; background:var(--bg-panel); border:1px solid var(--line);
+    border-radius:20px; padding:28px; max-height:86vh; overflow-y:auto;
+  }
+  .modal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .modal-head h3{margin:0; font-size:1.15rem;}
+  .modal-close{
+    background:none; border:none; color:var(--text-dim); font-size:1.3rem; cursor:pointer; line-height:1; padding:4px;
+  }
+  .tabs{display:flex; gap:8px; margin-bottom:18px;}
+  .tab-btn{
+    flex:1; padding:9px 6px; border-radius:10px; border:1px solid rgba(255,255,255,0.12);
+    background:transparent; color:var(--text-dim); font-size:0.82rem; cursor:pointer;
+  }
+  .tab-btn.active{border-color:var(--gold-dim); color:var(--gold-bright); background:rgba(212,175,106,0.08);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+  .tab-panel ol{margin:0; padding-left:20px; color:var(--text-dim); font-size:0.92rem;}
+  .tab-panel li{margin-bottom:10px;}
+  .modal .btn{width:100%; margin-top:18px;}
+  .modal-sub{color:var(--text-faint); font-size:0.82rem; margin:14px 0 0; text-align:center;}
+
+
+  /* ---- Schools page ---- */
+  nav.links a.on{color:var(--gold-bright); border-bottom:1.5px solid var(--gold); padding-bottom:2px;}
+  .s-hero{display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:center; padding-block:60px 40px;}
+  .s-hero h1{margin:0 0 16px; max-width:none; font-size:clamp(2rem,4vw,2.8rem); text-align:left;}
+  .s-hero .lede{margin:0 0 26px; max-width:500px; text-align:left;}
+  .s-hero .eyebrow{margin-bottom:18px;}
+  .ctas{display:flex; flex-wrap:wrap; gap:12px;}
+  .photo{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); aspect-ratio:4/3; background:var(--bg-panel);}
+  .photo img{width:100%; height:100%; object-fit:cover; object-position:60% 40%;}
+  .cred{padding:16px 20px; border:1px solid var(--line); border-radius:14px; background:var(--bg-panel); font-size:0.95rem; color:var(--text-dim); display:flex; gap:14px; align-items:center;}
+  .cred b{color:var(--text);}
+  .cred svg{flex:none; width:26px; height:26px; stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+  section.blk{padding-block:54px 0;}
+  .head{text-align:center; max-width:620px; margin:0 auto 28px;}
+  .kicker{color:var(--gold-bright); font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; margin-bottom:8px; display:block;}
+  .head h2{margin:0 0 8px; font-size:1.7rem; line-height:1.2; text-wrap:balance;}
+  .head p{margin:0; color:var(--text-dim);}
+  .tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .tile{background:linear-gradient(180deg,var(--bg-panel),var(--bg-panel-2)); border:1px solid var(--line); border-radius:14px; padding:20px 20px 18px;}
+  .tile svg, .r svg{stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+  .tile svg{width:28px; height:28px; margin-bottom:8px;}
+  .tile b{display:block; margin-bottom:3px;}
+  .tile span{color:var(--text-dim); font-size:0.92rem;}
+  .steps3{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; counter-reset:s;}
+  .st{position:relative; padding-left:52px;}
+  .st::before{counter-increment:s; content:counter(s); position:absolute; left:0; top:0; width:36px; height:36px; border-radius:50%; border:1px solid var(--gold-dim); color:var(--gold-bright); display:grid; place-items:center; font-weight:700;}
+  .st b{display:block; margin-bottom:3px;}
+  .st span{color:var(--text-dim); font-size:0.94rem;}
+  .res{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  .r{display:flex; gap:14px; align-items:flex-start; background:var(--bg-panel); border:1px solid var(--line); border-radius:14px; padding:18px;}
+  .r svg{flex:none; width:30px; height:30px; margin-top:2px;}
+  .r div{flex:1; min-width:0;}
+  .r b{display:block;}
+  .r div > span{color:var(--text-dim); font-size:0.9rem; display:block; margin:2px 0 12px;}
+  .chip{display:inline-block; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; border-radius:999px; padding:3px 9px; margin-left:8px; vertical-align:middle;}
+  .chip.ready{color:var(--gold-bright); border:1px solid var(--gold-dim);}
+  .chip.soon{color:var(--text-faint); border:1px solid rgba(255,255,255,.16);}
+  .btn-off{opacity:.55; background:transparent; border:1px solid var(--gold-dim); color:var(--text-dim); font-weight:600; padding:8px 14px; font-size:.82rem; cursor:default;}
+  .btn-dl{border:1px solid var(--gold-dim); color:var(--gold-bright); padding:8px 16px; font-size:.85rem;}
+  .btn-dl:hover{background:rgba(212,175,106,.08);}
+  .know{border:1px solid var(--gold-dim); background:rgba(212,175,106,.06); border-radius:16px; padding:22px 26px; color:var(--text-dim);}
+  .know b{color:var(--text);}
+  .know ul{margin:10px 0 0; padding-left:20px;} .know li{margin-bottom:8px;}
+  .ask-box{background:var(--bg-panel); border:1px solid var(--line); border-radius:20px; padding:32px; display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  .ask-box h2{margin:0 0 10px; font-size:1.55rem;} .ask-box p{color:var(--text-dim); margin:0 0 10px;}
+  .form{display:flex; flex-direction:column; gap:12px;}
+  .form .btn{margin-top:4px;}
+  .form-note{font-size:0.78rem; color:var(--text-faint); margin:2px 0 0;}
+  .field input{background:#0c1526; border:1px solid rgba(255,255,255,.14); border-radius:9px; padding:11px 12px; font:inherit; color:var(--text);}
+  .field input:focus{outline:none; border-color:var(--gold-dim);}
+  a:focus-visible, button:focus-visible, input:focus-visible{outline:2px solid var(--gold-bright); outline-offset:2px;}
+  footer{margin-top:50px;}
+  @media (max-width:820px){
+    .s-hero{grid-template-columns:1fr; padding-block:30px 28px; gap:22px; text-align:center;}
+    .s-hero h1,.s-hero .lede{text-align:center; margin-inline:auto;}
+    .ctas{justify-content:center;} .ctas .btn{width:100%;}
+    .photo{order:-1;}
+    .cred{flex-direction:column; text-align:center;}
+    section.blk{padding-block:40px 0;}
+    .tiles,.steps3,.res,.ask-box{grid-template-columns:1fr;}
+    .ask-box{padding:22px;}
+    .footer-links{flex-wrap:wrap; gap:12px 18px;}
+    .btn{white-space:normal;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" style="text-decoration:none;">
+      <img src="crest.png" alt="Vono crest">
+      <span>Vono</span>
+    </a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="index.html#plans">Plans</a>
+      <a href="index.html#directory">Find a Pro</a>
+      <a href="schools.html" class="on" aria-current="page">Schools</a>
+      <a href="#ask">Get in Touch</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="https://app.vonoapp.com/">Open the App</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="s-hero">
+    <div>
+      <span class="eyebrow">For schools &amp; instructors</span>
+      <h1>A free tool your students can use <span class="accent">from day one</span></h1>
+      <p class="lede">Vono Student helps students track their hours and graduation date, practice technique, and build a skill record they keep. Free for students. Free for your program.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#ask">Request a Classroom Walkthrough</a>
+        <a class="btn btn-ghost" href="#resources">See the Free Resources</a>
+      </div>
+    </div>
+    <div class="photo"><img src="school-lab.jpg" width="1400" height="934" alt="Students working on mannequin heads in a barbering school lab"></div>
+  </div>
+
+  <div class="cred">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div><b>Built with an actual barbering program.</b> Created by Deginald King: licensed barber for 36 years, former NC State Board inspector and examiner, and a community-college barbering program director.</div>
+  </div>
+
+  <section class="blk">
+    <div class="head"><span class="kicker">What your students get</span><h2>Tools for every stage of school</h2><p>Everything below is free for students.</p></div>
+    <div class="tiles">
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Pace</b><span>Track hours and see a projected graduation date based on real progress.</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg><b>Refresher</b><span>Step-by-step technique walkthroughs for cuts, color, bleach, perms, and relaxers.</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><b>Consult</b><span>Practice client consultations with a guided coach.</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><b>Ledger</b><span>A self-rated skill record the student owns, shareable with one read-only link.</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg><b>Career path</b><span>Switch to a professional account after graduation. Note: Pace and Ledger history do not carry over.</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg><b>Their own account</b><span>Each student signs up with their own email. Instructors do not need an account.</span></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="head"><span class="kicker">In your classroom</span><h2>Three steps, about five minutes</h2></div>
+    <div class="steps3">
+      <div class="st"><b>Share the poster</b><span>Print our QR poster or show the sign-up link on the screen.</span></div>
+      <div class="st"><b>Students sign up free</b><span>Each student creates their own account. Vono Student is for students 16 and older.</span></div>
+      <div class="st"><b>They track and practice</b><span>Hours, refreshers and skills build up on their own phones, between classes and at home.</span></div>
+    </div>
+  </section>
+
+  <section class="blk" id="resources">
+    <div class="head"><span class="kicker">Free instructor resources</span><h2>Ready to hand out or put on the screen</h2></div>
+    <div class="res">
+      <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><div><b>Vono Student overview <span class="chip ready">Ready</span></b><span>A one-page introduction for school directors.</span><a class="btn btn-dl" href="resources/Vono-Student-Overview.pdf" download>Download PDF</a></div></div>
+      <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg><div><b>Student getting-started guide <span class="chip ready">Ready</span></b><span>Step-by-step sign-up and setup, with screenshots.</span><a class="btn btn-dl" href="resources/Vono-Student-Getting-Started.pdf" download>Download PDF</a></div></div>
+      <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM19 14v6M14 20h3"/></svg><div><b>Classroom QR poster <span class="chip ready">Ready</span></b><span>A printable poster that sends students to sign-up.</span><a class="btn btn-dl" href="resources/Vono-Classroom-QR-Poster.pdf" download>Download PDF</a></div></div>
+      <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8"/></svg><div><b>Classroom introduction slides <span class="chip soon">Coming soon</span></b><span>A short deck for introducing Vono to a class.</span><span class="btn btn-off" aria-disabled="true">Coming soon</span></div></div>
+      <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M9 8h6M9 12h6"/></svg><div><b>Instructor guide <span class="chip soon">Coming soon</span></b><span>Ideas for using Vono alongside your curriculum.</span><span class="btn btn-off" aria-disabled="true">Coming soon</span></div></div>
+      <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg><div><b>Privacy &amp; FAQ <span class="chip soon">Coming soon</span></b><span>Answers to common questions from directors and parents.</span><span class="btn btn-off" aria-disabled="true">Coming soon</span></div></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="know">
+      <b>Good to know</b>
+      <ul>
+        <li>Vono Student is a supplementary tool. It does not replace official attendance records, academic assessments, or state licensing requirements.</li>
+        <li>Students must be 16 or older.</li>
+        <li>Each student's account and records belong to that student. Instructors only see a student's Ledger if the student shares their link.</li>
+        <li>Your school does not need an account, and there is nothing to install or configure.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="blk" id="ask">
+    <div class="ask-box">
+      <div><h2>Request a classroom walkthrough</h2><p>We'll show you Vono Student, answer questions, and send the poster and guide for your class.</p><p>No cost and no commitment.</p></div>
+      <form class="form" id="walkForm">
+        <div class="field"><label for="w-name">Name</label><input id="w-name" type="text" required placeholder="Your name" autocomplete="name"></div>
+        <div class="field"><label for="w-email">Email</label><input id="w-email" type="email" required placeholder="you@school.edu" autocomplete="email"></div>
+        <div class="field"><label for="w-school">School or program</label><input id="w-school" type="text" required placeholder="School name" autocomplete="organization"></div>
+        <button type="submit" class="btn btn-gold">Request a Walkthrough</button>
+        <p class="form-note">This opens an email to our team with your details pre-filled.</p>
+      </form>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="crest.png" alt="">
+      <span>&copy; <span id="year"></span> Vono</span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="schools.html">Schools</a>
+      <a href="https://app.vonoapp.com/terms.html">Terms</a>
+      <a href="https://app.vonoapp.com/privacy.html">Privacy</a>
+      <a href="mailto:vonosupport@gmail.com">vonosupport@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('walkForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('w-name').value.trim();
+    var email = document.getElementById('w-email').value.trim();
+    var school = document.getElementById('w-school').value.trim();
+    var subject = encodeURIComponent('Vono: Classroom walkthrough request');
+    var body = encodeURIComponent(
+      'Name: ' + name + '\n' +
+      'Email: ' + email + '\n' +
+      'School or program: ' + school + '\n' +
+      'I am a: School or program director / instructor\n\n' +
+      'Please set up a classroom walkthrough of Vono Student.'
+    );
+    window.location.href = 'mailto:vonosupport@gmail.com?subject=' + subject + '&body=' + body;
+  });
+</script>
+</body>
+</html>
