@@ -359,6 +359,7 @@
   .tile{background:linear-gradient(180deg,var(--bg-panel),var(--bg-panel-2)); border:1px solid var(--line); border-radius:14px; padding:20px 20px 18px;}
   .tile svg, .r svg{stroke:var(--gold); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
   .tile svg{width:28px; height:28px; margin-bottom:8px;}
+  .tiles .tile:last-child:nth-child(3n+1){grid-column:1 / -1;}
   .tile b{display:block; margin-bottom:3px;}
   .tile span{color:var(--text-dim); font-size:0.92rem;}
   .steps3{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; counter-reset:s;}
@@ -452,6 +453,7 @@
       <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><b>Ledger</b><span>A self-rated skill record the student owns, shareable with one read-only link.</span></div>
       <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg><b>Career path</b><span>Switch to a professional account after graduation. Note: Pace and Ledger history do not carry over.</span></div>
       <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg><b>Their own account</b><span>Each student signs up with their own email. Instructors do not need an account.</span></div>
+      <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg><b>Jobs Board</b><span>Browse shops and businesses that are hiring, and let them find you. Free to browse, free for shops to post.</span></div>
     </div>
   </section>
 

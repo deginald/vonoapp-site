@@ -142,6 +142,18 @@
   @media (max-width:820px){ .schools-row{max-width:480px; margin-inline:auto;} }
   .login-line{margin:18px 0 0; color:var(--text-faint); font-size:0.9rem;}
   .login-line a{color:var(--gold-bright);}
+  .hire-strip{padding-block:40px;}
+  .hire-box{
+    display:flex; align-items:center; justify-content:space-between; gap:28px; padding:28px 32px;
+    border:1px solid var(--gold-dim); border-radius:18px;
+    background:linear-gradient(180deg, var(--bg-panel), var(--bg-panel-2));
+  }
+  .hire-box .kicker{display:block; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-bright); font-weight:700;}
+  .hire-box h2{margin:6px 0 8px; font-size:1.5rem;}
+  .hire-box p{margin:0 0 6px; color:var(--text-dim); max-width:60ch;}
+  .hire-box p.small{color:var(--text-faint); font-size:0.9rem;}
+  .hire-box .btn{flex:none; white-space:normal; text-align:center;}
+  @media (max-width:820px){ .hire-box{flex-direction:column; align-items:stretch; padding:24px 20px;} }
 
   /* Shared phone frame (used by the feature rows and the Find a Pro banner) */
   .phone-mock{
@@ -487,7 +499,7 @@
     <div class="section-head">
       <span class="kicker">For professionals</span>
       <h2>Start free, upgrade when you're ready</h2>
-      <p>Every plan includes the guided Refresher and the professional Consult coach. Pro and Studio start with a free trial.</p>
+      <p>Every plan includes the guided Refresher and the professional Consult coach. Every plan can also post a hiring listing on the Jobs Board, free. Pro and Studio start with a free trial.</p>
     </div>
     <div class="plans">
       <div class="plan">
@@ -498,6 +510,7 @@
         <ul>
           <li>Enter and manage your own appointments</li>
           <li>Consult and Refresher coaching</li>
+          <li>Post a hiring listing, free</li>
           <li>A free trial of Pro, one tap away</li>
         </ul>
       </div>
@@ -527,6 +540,20 @@
     <div class="plans-foot">
       <p>Students and clients use Vono free.</p>
       <a class="btn btn-gold" href="https://app.vonoapp.com/">Start Free</a>
+    </div>
+  </div>
+</section>
+
+<section class="hire-strip" id="hiring">
+  <div class="wrap">
+    <div class="hire-box">
+      <div>
+        <span class="kicker">For shops &amp; businesses</span>
+        <h2>Students are looking for their first chair.</h2>
+        <p>Post your opening on the Vono Jobs Board, free. Students and pros across Vono see it and can message you. No license, plan or payment needed.</p>
+        <p class="small">Free account. We verify your email so students know you're real.</p>
+      </div>
+      <a class="btn btn-gold" href="https://app.vonoapp.com/?signup=business">Create a Free Account</a>
     </div>
   </div>
 </section>
